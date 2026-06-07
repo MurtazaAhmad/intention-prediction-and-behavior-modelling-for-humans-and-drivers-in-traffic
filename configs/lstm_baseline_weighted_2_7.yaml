@@ -1,0 +1,25 @@
+# LSTM Baseline Configuration with tuned weighted BCE loss
+# This experiment tests a positive class weight closer to the transition point
+# between balanced and all-positive predictions.
+
+model: lstm_baseline
+bb_input_dim: 8
+embed_dim: 32
+hidden_dim: 64
+dropout: 0.3
+
+# Training hyperparameters
+lr: 0.001
+weight_decay: 0.0001
+gradient_clip: 1.0
+
+# Loss
+loss_type: weighted_bce
+pos_weight: 2.7
+
+# LR scheduler
+scheduler: cosine_warm_restarts
+scheduler_T_0: 20
+
+# Checkpoint output directory to preserve experimental runs
+checkpoint_dir: results/checkpoints/lstm_baseline_weighted_2_7

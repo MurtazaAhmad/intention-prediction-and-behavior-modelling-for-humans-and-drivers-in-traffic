@@ -1,0 +1,33 @@
+# Data
+data/PIE_dataset/
+data/JAAD/
+data/processed/
+data/cache/
+
+# Results
+results/
+
+# Python
+__pycache__/
+*.pyc
+*.egg-info/
+dist/
+build/
+.eggs/
+*.egg
+
+# Environment
+venv/
+.env
+
+# IDE
+.vscode/
+.idea/
+*.swp
+
+# Jupyter
+.ipynb_checkpoints/
+
+# OS
+.DS_Store
+Thumbs.db

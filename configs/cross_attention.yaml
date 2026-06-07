@@ -1,0 +1,31 @@
+# Cross-Attention Transformer Configuration
+# Model 4: Cross-attention fusion — pedestrian self-attention + vehicle self-attention + cross-attention
+# Purpose: Test interpretable cross-modal interaction via attention weights
+
+model: cross_attention
+d_model: 64
+nhead: 4
+num_ped_layers: 2
+num_veh_layers: 1
+num_cross_layers: 2
+dim_feedforward: 128
+context_dim: 7
+context_hidden: 16
+classifier_hidden: 64
+dropout: 0.1
+
+# Training hyperparameters
+# Lower learning rate for Transformer (more stable training)
+lr: 0.0005
+weight_decay: 0.0001
+gradient_clip: 1.0
+
+# Loss
+loss_type: focal
+focal_alpha: 0.75
+focal_gamma: 2.0
+
+# LR scheduler with warmup for Transformer
+scheduler: cosine_warm_restarts
+scheduler_T_0: 20
+warmup_steps: 500

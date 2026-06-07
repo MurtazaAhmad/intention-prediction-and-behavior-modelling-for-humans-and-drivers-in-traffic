@@ -1,0 +1,42 @@
+# ============================================================
+# Shared hyperparameters (all models inherit these)
+# ============================================================
+
+# Data
+obs_len: 15                   # observation frames (0.5s at 30 FPS)
+tte_range: [30, 60]           # time-to-event in frames (1-2s before crossing)
+overlap_ratio_pie: 0.5
+overlap_ratio_jaad: 0.8
+max_speed: 120.0              # km/h normalisation ceiling
+
+# Features
+bb_input_dim: 8               # cx, cy, w, h, dcx, dcy, dw, dh
+ego_input_dim: 2              # speed, acceleration
+context_dim: 7                # crosswalk, traffic_light(3), intersection, lanes, night
+action_dim: 3                 # walking, standing, looking
+
+# Training
+seed: 42
+batch_size: 128
+epochs: 100
+optimizer: adam
+lr: 0.001
+weight_decay: 0.0001
+gradient_clip: 1.0
+early_stopping_patience: 15
+num_workers: 4
+
+# Loss
+loss_type: focal              # focal | bce | weighted_bce
+focal_alpha: 0.75
+focal_gamma: 2.0
+
+# LR scheduler
+scheduler: cosine_warm_restarts
+scheduler_T_0: 20
+
+# Paths
+checkpoint_dir: results/checkpoints
+log_dir: results/logs
+figure_dir: results/figures
+table_dir: results/tables

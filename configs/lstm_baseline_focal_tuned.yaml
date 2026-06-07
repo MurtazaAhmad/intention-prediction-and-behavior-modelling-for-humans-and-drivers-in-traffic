@@ -1,0 +1,20 @@
+model: lstm_baseline
+bb_input_dim: 8
+embed_dim: 32
+hidden_dim: 64
+dropout: 0.3
+
+# Training hyperparameters
+lr: 0.001
+weight_decay: 0.0001
+gradient_clip: 1.0
+checkpoint_dir: results/checkpoints/lstm_baseline_focal_tuned
+
+# Loss
+loss_type: focal
+focal_alpha: 0.9
+focal_gamma: 1.5
+
+# LR scheduler
+scheduler: cosine_warm_restarts
+scheduler_T_0: 20

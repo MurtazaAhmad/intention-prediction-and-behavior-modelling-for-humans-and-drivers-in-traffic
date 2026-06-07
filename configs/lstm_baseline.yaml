@@ -1,0 +1,23 @@
+# LSTM Baseline Configuration
+# Model 1: Simplest model — pedestrian BB features only, no vehicle or context
+# Purpose: Lower-bound baseline for feature importance comparison
+
+model: lstm_baseline
+bb_input_dim: 8
+embed_dim: 32
+hidden_dim: 64
+dropout: 0.3
+
+# Training hyperparameters
+lr: 0.001
+weight_decay: 0.0001
+gradient_clip: 1.0
+
+# Loss
+loss_type: focal
+focal_alpha: 0.75
+focal_gamma: 2.0
+
+# LR scheduler
+scheduler: cosine_warm_restarts
+scheduler_T_0: 20

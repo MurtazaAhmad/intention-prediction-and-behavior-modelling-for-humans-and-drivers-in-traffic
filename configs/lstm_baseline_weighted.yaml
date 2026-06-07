@@ -1,0 +1,22 @@
+# LSTM Baseline Configuration with weighted BCE loss
+# This variant is intended to address class imbalance by up-weighting
+# positive (crossing) examples during training.
+
+model: lstm_baseline
+bb_input_dim: 8
+embed_dim: 32
+hidden_dim: 64
+dropout: 0.3
+
+# Training hyperparameters
+lr: 0.001
+weight_decay: 0.0001
+gradient_clip: 1.0
+
+# Loss
+loss_type: weighted_bce
+pos_weight: 2.5
+
+# LR scheduler
+scheduler: cosine_warm_restarts
+scheduler_T_0: 20
